@@ -1,0 +1,49 @@
+[gd_resource type="BehaviorTree" format=3]
+
+[ext_resource type="Script" path="res://ai/tasks/nhin_thay.gd" id="1_yck63"]
+[ext_resource type="Script" path="res://ai/tasks/toi_noi_roi_luc.gd" id="2_xbnb3"]
+[ext_resource type="Script" path="res://ai/tasks/dang_o_che_do.gd" id="3_4x2nw"]
+[ext_resource type="Script" path="res://ai/tasks/luc_tim.gd" id="4_ad56x"]
+[ext_resource type="Script" path="res://ai/tasks/di_tuan.gd" id="5_vp5yk"]
+
+[sub_resource type="BTCondition" id="BTCondition_kmvl5"]
+script = ExtResource("1_yck63")
+
+[sub_resource type="BTAction" id="BTAction_n2ekk"]
+script = ExtResource("2_xbnb3")
+
+[sub_resource type="BTSequence" id="BTSequence_kfcbd"]
+custom_name = "Dí"
+children = [SubResource("BTCondition_kmvl5"), SubResource("BTAction_n2ekk")]
+
+[sub_resource type="BTCondition" id="BTCondition_2ftad"]
+script = ExtResource("3_4x2nw")
+
+[sub_resource type="BTAction" id="BTAction_yu244"]
+script = ExtResource("2_xbnb3")
+theo_tieng = true
+
+[sub_resource type="BTSequence" id="BTSequence_goe36"]
+custom_name = "Nghe"
+children = [SubResource("BTCondition_2ftad"), SubResource("BTAction_yu244")]
+
+[sub_resource type="BTCondition" id="BTCondition_d6voq"]
+script = ExtResource("3_4x2nw")
+che_do = "tim"
+
+[sub_resource type="BTAction" id="BTAction_r6gge"]
+script = ExtResource("4_ad56x")
+
+[sub_resource type="BTSequence" id="BTSequence_ky5xn"]
+custom_name = "Lục tìm"
+children = [SubResource("BTCondition_d6voq"), SubResource("BTAction_r6gge")]
+
+[sub_resource type="BTAction" id="BTAction_51ydd"]
+script = ExtResource("5_vp5yk")
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_1p0yf"]
+children = [SubResource("BTSequence_kfcbd"), SubResource("BTSequence_goe36"), SubResource("BTSequence_ky5xn"), SubResource("BTAction_51ydd")]
+
+[resource]
+description = "Não con ma: dí > nghe > lục tìm > đi tuần"
+root_task = SubResource("BTDynamicSelector_1p0yf")
